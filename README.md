@@ -73,6 +73,19 @@ To create a user, send a POST request to `http://localhost:8000/api/users` with 
 }
 ```
 
+Send it with `curl`:
+
+```shell
+curl -X POST "http://localhost:8000/api/users/" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "first_name": "John",
+    "last_name": "Doe",
+    "address": "123 Fake St",
+    "activated": true
+  }'
+```
+
 As we use Pydantic models, the API will validate the request payload and return an error if the payload is invalid.
 
 ### Get Users
@@ -80,6 +93,12 @@ As we use Pydantic models, the API will validate the request payload and return 
 - `GET /api/users/`: Get all users.
 
 To get all users, send a GET request to `http://localhost:8000/api/users`.
+
+Use `curl` to make the request:
+
+```shell
+curl "http://localhost:8000/api/users/"
+```
 
 ### Get User by ID
 
